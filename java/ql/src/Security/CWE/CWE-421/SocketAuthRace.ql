@@ -50,11 +50,8 @@ class ServerSocketChannelAcceptMethod extends ConnectionMethod {
 }
 
 predicate controlledByAuth(Expr controlled, Expr condition) {
-  exists(ConditionBlock b |
-    condition = b.getCondition() and
-    b.controls(controlled.getBasicBlock(), _) and
-    condition.(MethodCall).getMethod() instanceof AuthMethod
-  )
+  condition.(Guard).controls(controlled.getBasicBlock(), _) and
+  condition.(MethodCall).getMethod() instanceof AuthMethod
 }
 
 /*

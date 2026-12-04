@@ -36,5 +36,15 @@ class A {
     while (cond) { // $ Alert // BAD: read of final field
       i++;
     }
+
+    x = initx;
+    i = 0;
+    while(true) {
+      boolean big = x > 5; // $ Alert // BAD: x>5 is constant in the loop and guards all exits via `big`
+      if (big) {
+        if (i > 3) break;
+      }
+      i++;
+    }
   }
 }
